@@ -38,6 +38,9 @@ RAM8_TEST_SRC = $(TEST_DIR)/ram8_test.c
 RAM8_TEST_BIN = ram8_test
 RAM64_TEST_SRC = $(TEST_DIR)/ram64_test.c
 RAM64_TEST_BIN = ram64_test
+RAM512_TEST_SRC	= $(TEST_DIR)/ram512_test.c
+RAM512_TEST_BIN = ram512_test
+
 # ===============================
 # LeetCode tests (AUTO)
 # ===============================
@@ -58,7 +61,7 @@ $(LIB): $(OBJ)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Main tests
-test: $(TEST_BIN) $(NAND_TEST_BIN) $(ARITMITIC_TEST_BIN) $(ALU_TEST_BIN) $(DFF_TEST_BIN) $(BIT_TEST_BIN) $(REGISTER_TEST_BIN) $(RAM8_TEST_BIN) $(RAM64_TEST_BIN)
+test: $(TEST_BIN) $(NAND_TEST_BIN) $(ARITMITIC_TEST_BIN) $(ALU_TEST_BIN) $(DFF_TEST_BIN) $(BIT_TEST_BIN) $(REGISTER_TEST_BIN) $(RAM8_TEST_BIN) $(RAM64_TEST_BIN) $(RAM512_TEST_BIN)
 
 $(TEST_BIN): $(TEST_SRC) $(LIB)
 	$(CC) $(CFLAGS) $< -L. -lds -o $@
@@ -87,6 +90,9 @@ $(RAM8_TEST_BIN): $(RAM8_TEST_SRC) $(LIB)
 $(RAM64_TEST_BIN): $(RAM64_TEST_SRC) $(LIB)
 	$(CC) $(CFLAGS) $< -L. -lds -o $@
 
+$(RAM512_TEST_BIN): $(RAM512_TEST_SRC) $(LIB)
+	$(CC) $(CFLAGS) $< -L. -lds -o $@
+
 # LeetCode binaries
 leetcode: $(LC_BIN)
 
@@ -104,8 +110,9 @@ run: test leetcode
 	./$(REGISTER_TEST_BIN)
 	./$(RAM8_TEST_BIN)
 	./$(RAM64_TEST_BIN)
+	./$(RAM512_TEST_BIN)
 	@for bin in $(LC_BIN); do $$bin; done
 clean:
-	rm -f $(OBJ) $(LIB) $(TEST_BIN) $(NAND_TEST_BIN) $(ARITMITIC_TEST_BIN) $(ALU_TEST_BIN) $(DFF_TEST_BIN) $(BIT_TEST_BIN) $(REGISTER_TEST_BIN) $(RAM8_TEST_BIN) $(RAM64_TEST_BIN) $(LC_BIN)
+	rm -f $(OBJ) $(LIB) $(TEST_BIN) $(NAND_TEST_BIN) $(ARITMITIC_TEST_BIN) $(ALU_TEST_BIN) $(DFF_TEST_BIN) $(BIT_TEST_BIN) $(REGISTER_TEST_BIN) $(RAM8_TEST_BIN) $(RAM64_TEST_BIN) $(RAM512_TEST_BIN) $(LC_BIN)
 
 .PHONY: all test leetcode run clean

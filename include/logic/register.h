@@ -30,4 +30,7 @@ void Register_clock(Register_t *reg, uint16_t in, int load);
 // Read the current 16-bit value
 uint16_t Register_read(Register_t *reg);
 
+// Read the internal DFF state (without clock delay)
+uint16_t Register_peek(Register_t *reg);
+
 #endif // REGISTER_H

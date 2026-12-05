@@ -26,3 +26,15 @@ void Register_clock(Register_t *reg, uint16_t in, int load) {
 uint16_t Register_read(Register_t *reg) {
     return reg->out;
 }
+
+uint16_t Register_peek(Register_t *reg) {
+    uint16_t value = 0;
+
+    for (int i = 0; i < 16; i++) {
+        if (DFF_peek(&reg->bits[i].dff)) {
+            value |= (1u << i);
+        }
+    }
+
+    return value;
+}

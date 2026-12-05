@@ -5,6 +5,7 @@
 *.a
 
 # Ignore executables
+/tests/leetcode_test
 testprog
 alu_test
 dff_test

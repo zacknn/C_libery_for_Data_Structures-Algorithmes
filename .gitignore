@@ -17,6 +17,7 @@ ram64_test
 ram512_test
 ram4k_test
 ram16k_test
+pc_test
 # Ignore editor/OS files
 .vscode/
 .idea/

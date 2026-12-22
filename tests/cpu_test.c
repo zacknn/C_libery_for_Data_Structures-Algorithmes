@@ -5,7 +5,7 @@
 int tests_passed = 0;
 int tests_failed = 0;
 
-#define TEST(name, condition) do {     if (condition) {         tests_passed++;         printf("  [PASS] %s", name);     } else {         tests_failed++;         printf("  [FAIL] %s (line %d)", name, __LINE__);     } } while(0)
+#define TEST(name, condition) do {     if (condition) {         tests_passed++;         printf("  [PASS] %s\n", name);     } else {         tests_failed++;         printf("  [FAIL] %s (line %d)\n", name, __LINE__);     } } while(0)
 
 // ========== Instruction Encoding Helpers ==========
 
@@ -62,7 +62,7 @@ uint16_t C_INST(int a, int comp, int dest, int jump) {
 // ========== TESTS ==========
 
 void test_a_instruction() {
-    printf("=== Test 1: A-Instruction ===");
+    printf("=== Test 1: A-Instruction ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -79,7 +79,7 @@ void test_a_instruction() {
 }
 
 void test_c_instruction_d_a() {
-    printf("=== Test 2: C-Instruction D=A ===");
+    printf("=== Test 2: C-Instruction D=A ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -93,7 +93,7 @@ void test_c_instruction_d_a() {
 }
 
 void test_c_instruction_computation() {
-    printf("=== Test 3: C-Instruction Computations ===");
+    printf("=== Test 3: C-Instruction Computations ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -127,7 +127,7 @@ void test_c_instruction_computation() {
 }
 
 void test_c_instruction_with_m() {
-    printf("=== Test 4: C-Instruction with M ===");
+    printf("=== Test 4: C-Instruction with M ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -146,7 +146,7 @@ void test_c_instruction_with_m() {
 }
 
 void test_c_instruction_dest_a() {
-    printf("=== Test 5: C-Instruction Dest=A ===");
+    printf("=== Test 5: C-Instruction Dest=A ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -162,7 +162,7 @@ void test_c_instruction_dest_a() {
 }
 
 void test_jump_jmp() {
-    printf("=== Test 6: Jump JMP ===");
+    printf("=== Test 6: Jump JMP ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -172,16 +172,11 @@ void test_jump_jmp() {
     CPU_clock(&cpu, 0, C_INST(0, COMP_A, DEST_D, JUMP_NULL), 0);
     // D;JMP
     CPU_clock(&cpu, 0, C_INST(0, COMP_D, DEST_NULL, JUMP_JMP), 0);
-    // PC should load 100, but DFF delay means visible PC is still 3
-    TEST("D;JMP: PC before settle = 3", CPU_get_pc(&cpu) == 3);
-
-    // One more cycle to see the jump
-    CPU_clock(&cpu, 0, A_INST(0), 0);
-    TEST("D;JMP: PC after jump = 100", CPU_get_pc(&cpu) == 100);
+    TEST("D;JMP: PC = 100", CPU_get_pc(&cpu) == 100);
 }
 
 void test_jump_jeq() {
-    printf("=== Test 7: Jump JEQ ===");
+    printf("=== Test 7: Jump JEQ ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -191,13 +186,11 @@ void test_jump_jeq() {
     CPU_clock(&cpu, 0, C_INST(0, COMP_0, DEST_D, JUMP_NULL), 0);
     // D;JEQ (D=0, so jump)
     CPU_clock(&cpu, 0, C_INST(0, COMP_D, DEST_NULL, JUMP_JEQ), 0);
-    // Settle
-    CPU_clock(&cpu, 0, A_INST(0), 0);
     TEST("D;JEQ (D=0): PC = 50", CPU_get_pc(&cpu) == 50);
 }
 
 void test_jump_jgt() {
-    printf("=== Test 8: Jump JGT ===");
+    printf("=== Test 8: Jump JGT ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -207,13 +200,11 @@ void test_jump_jgt() {
     CPU_clock(&cpu, 0, C_INST(0, COMP_1, DEST_D, JUMP_NULL), 0);
     // D;JGT (D=1 > 0, so jump)
     CPU_clock(&cpu, 0, C_INST(0, COMP_D, DEST_NULL, JUMP_JGT), 0);
-    // Settle
-    CPU_clock(&cpu, 0, A_INST(0), 0);
     TEST("D;JGT (D=1): PC = 200", CPU_get_pc(&cpu) == 200);
 }
 
 void test_jump_jlt() {
-    printf("=== Test 9: Jump JLT ===");
+    printf("=== Test 9: Jump JLT ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -223,13 +214,11 @@ void test_jump_jlt() {
     CPU_clock(&cpu, 0, C_INST(0, COMP_MINUS1, DEST_D, JUMP_NULL), 0);
     // D;JLT (D=-1 < 0, so jump)
     CPU_clock(&cpu, 0, C_INST(0, COMP_D, DEST_NULL, JUMP_JLT), 0);
-    // Settle
-    CPU_clock(&cpu, 0, A_INST(0), 0);
     TEST("D;JLT (D=-1): PC = 300", CPU_get_pc(&cpu) == 300);
 }
 
 void test_jump_no_jump() {
-    printf("=== Test 10: No Jump ===");
+    printf("=== Test 10: No Jump ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -247,7 +236,7 @@ void test_jump_no_jump() {
 }
 
 void test_reset() {
-    printf("=== Test 11: Reset ===");
+    printf("=== Test 11: Reset ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -261,17 +250,12 @@ void test_reset() {
 
     // Reset
     CPU_clock(&cpu, 0, A_INST(0), 1);
-    // DFF delay: PC still shows old value
-    TEST("After reset (delay): PC = 2", CPU_get_pc(&cpu) == 2);
-
-    // Settle
-    CPU_clock(&cpu, 0, A_INST(0), 0);
-    TEST("After reset settle: PC = 0", CPU_get_pc(&cpu) == 0);
+    TEST("After reset: PC = 0", CPU_get_pc(&cpu) == 0);
     TEST("After reset: A = 0", CPU_get_a(&cpu) == 0);
 }
 
 void test_full_program() {
-    printf("=== Test 12: Full Mini Program ===");
+    printf("=== Test 12: Full Mini Program ===\n");
     CPU_t cpu;
     CPU_init(&cpu);
 
@@ -305,9 +289,9 @@ void test_full_program() {
 }
 
 int main() {
-    printf("============================================");
-    printf("           CPU TEST SUITE                   ");
-    printf("============================================");
+    printf("============================================\n");
+    printf("           CPU TEST SUITE                   \n");
+    printf("============================================\n");
 
     test_a_instruction();
     test_c_instruction_d_a();
@@ -322,9 +306,9 @@ int main() {
     test_reset();
     test_full_program();
 
-    printf("============================================");
-    printf("  RESULTS: %d passed, %d failed", tests_passed, tests_failed);
-    printf("============================================");
+    printf("============================================\n");
+    printf("  RESULTS: %d passed, %d failed\n", tests_passed, tests_failed);
+    printf("============================================\n");
 
     return tests_failed > 0 ? 1 : 0;
 }

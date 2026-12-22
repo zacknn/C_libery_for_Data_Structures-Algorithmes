@@ -49,13 +49,13 @@ void test_increment() {
     PC_t pc;
     PC_init(&pc);
 
-    // inc from 0: stores 1, but visible value is still 0 (delay)
+    // Increment from 0.
     PC_clock(&pc, 0, 0, 1, 0);
-    TEST("After inc from 0 (delay): still 0", PC_read(&pc) == 0);
+    TEST("After inc from 0: 1", PC_read(&pc) == 1);
 
-    // keep to see the incremented value
+    // Keep the incremented value.
     PC_clock(&pc, 0, 0, 0, 0);
-    TEST("After keep: 1", PC_read(&pc) == 1);
+    TEST("After keep: still 1", PC_read(&pc) == 1);
 
     // inc again
     PC_clock(&pc, 0, 0, 1, 0);
@@ -76,7 +76,7 @@ void test_load() {
 
     // Load 0xABCD
     PC_clock(&pc, 0xABCD, 1, 0, 0);
-    TEST("After load (delay): still 0", PC_read(&pc) == 0);
+    TEST("After load: 0xABCD", PC_read(&pc) == 0xABCD);
 
     PC_clock(&pc, 0, 0, 0, 0);
     TEST("After keep: 0xABCD", PC_read(&pc) == 0xABCD);
@@ -100,7 +100,7 @@ void test_reset() {
 
     // Reset
     PC_clock(&pc, 0, 0, 0, 1);
-    TEST("After reset (delay): still 0xDEAD", PC_read(&pc) == 0xDEAD);
+    TEST("After reset: 0", PC_read(&pc) == 0);
 
     PC_clock(&pc, 0, 0, 0, 0);
     TEST("After keep: 0", PC_read(&pc) == 0);

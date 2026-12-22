@@ -16,7 +16,7 @@
  *   4. keep:  out(t+1) = out(t)
  *
  * The PC updates on every clock cycle (internal register load=1).
- * DFF delay applies: out(t+1) = in(t)
+ * Reads after a clock return the updated PC state.
  */
 
 typedef struct {

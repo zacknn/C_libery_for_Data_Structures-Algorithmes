@@ -30,8 +30,7 @@ void PC_clock(PC_t *pc, uint16_t in, int load, int inc, int reset) {
     // The internal register always updates (load=1)
     Register_clock(&pc->reg, next, 1);
 
-    // pc->out reflects the current visible value (DFF delay)
-    pc->out = Register_read(&pc->reg);
+    pc->out = Register_peek(&pc->reg);
 }
 
 uint16_t PC_read(PC_t *pc) {

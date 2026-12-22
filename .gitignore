@@ -21,6 +21,7 @@ ram16k_test
 pc_test
 cpu_test
 memory_test
+compmuter_test
 # Ignore editor/OS files
 .vscode/
 .idea/

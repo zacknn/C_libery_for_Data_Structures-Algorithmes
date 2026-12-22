@@ -1,19 +1,31 @@
 #ifndef ROM32K_H
 #define ROM32K_H
 
-#include <stddef.h>
 #include <stdint.h>
 
-#define ROM32K_SIZE 32768
+/**
+ * ROM32K - Read-Only Memory with 32768 16-bit instructions
+ *
+ * Loads instructions from a .hack file (text format: one 16-bit binary per line)
+ */
+
+#define ROM_SIZE 32768
 
 typedef struct {
-    uint16_t words[ROM32K_SIZE]; // Packed 16-bit instructions (bit 0 = LSB, bit 15 = MSB)
-    int length;                  // Number of loaded instructions
+    uint16_t instructions[ROM_SIZE];
+    int size;  // number of loaded instructions
 } ROM32K_t;
 
 void ROM32K_init(ROM32K_t *rom);
-void ROM32K_write_word(ROM32K_t *rom, int addr, uint16_t word);
-int  ROM32K_load_hack_file(ROM32K_t *rom, const char *path);
-void ROM32K_read(const ROM32K_t *rom, const uint16_t address[15], uint16_t out[16]);
 
-#endif
+// Load a .hack file into ROM
+// Returns 0 on success, -1 on failure
+int ROM32K_load(ROM32K_t *rom, const char *filepath);
+
+// Read instruction at address
+uint16_t ROM32K_read(ROM32K_t *rom, uint16_t address);
+
+// Get number of loaded instructions
+int ROM32K_size(ROM32K_t *rom);
+
+#endif // ROM32K_H
